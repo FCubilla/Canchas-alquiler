@@ -1,0 +1,8 @@
+{
+  "duracionTurnoHoras": 1.5,
+  "duracionTurnoTexto": "1h 30min",
+  "horariosDisponibles": ["13:30", "15:00", "16:30", "18:00", "19:30", "21:00"],
+  "horariosPico": ["18:00", "19:30", "21:00"],
+  "tarifaBasePorHora": 6000,
+  "recargoHorarioPico": 0.25
+}

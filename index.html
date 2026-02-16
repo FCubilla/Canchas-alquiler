@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de alquiler de canchas de pádel</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-light">
+    <main class="container py-5">
+      <h1 class="mb-3">Simulador de alquiler de canchas de pádel</h1>
+      <p class="lead">
+        Este simulador solicita datos de jugadores y del turno para calcular el
+        costo de alquiler de una cancha de pádel. Toda la interacción se realiza
+        mediante formularios y resultados en pantalla.
+      </p>
+      <p>
+        El objetivo es practicar entrada de datos, procesamiento y salida de
+        resultados usando funciones, condicionales, ciclos, DOM y eventos.
+      </p>
+      <section class="card mb-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Datos del jugador que reserva</h2>
+          <form id="form-jugador" class="row g-3" autocomplete="off">
+            <div class="col-md-6">
+              <label class="form-label" for="nombre">Nombre</label>
+              <input
+                class="form-control"
+                id="nombre"
+                name="nombre"
+                type="text"
+                placeholder="Ej: Rodrigo"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="categoria">Categoría (3 a 8)</label>
+              <input
+                class="form-control"
+                id="categoria"
+                name="categoria"
+                type="number"
+                min="3"
+                max="8"
+                placeholder="Ej: 5"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">
+                Registrar jugador
+              </button>
+              <button class="btn btn-outline-secondary" type="button" id="btn-limpiar-jugador">
+                Limpiar jugador
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card mb-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Turno de alquiler</h2>
+          <form id="form-reserva" class="row g-3" autocomplete="off">
+            <div class="col-md-4">
+              <label class="form-label" for="fecha">Fecha</label>
+              <input class="form-control" id="fecha" name="fecha" type="date" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="horario">Horario</label>
+              <select class="form-select" id="horario" name="horario" required>
+                <option value="">Seleccionar</option>
+                <option value="13:30">13:30</option>
+                <option value="15:00">15:00</option>
+                <option value="16:30">16:30</option>
+                <option value="18:00">18:00</option>
+                <option value="19:30">19:30</option>
+                <option value="21:00">21:00</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="duracion">Duración del partido</label>
+              <input
+                class="form-control"
+                id="duracion"
+                name="duracion"
+                type="text"
+                value="1h 30min"
+                readonly
+              />
+            </div>
+            <div class="col-12">
+              <button class="btn btn-success" type="submit">Calcular reserva</button>
+              <button class="btn btn-outline-danger" type="button" id="btn-limpiar-reserva">
+                Limpiar reserva
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card mb-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Jugador registrado</h2>
+          <div id="jugador-registrado" class="text-muted">Sin jugador registrado.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Resumen de la reserva</h2>
+          <div id="resumen" class="text-muted">Completá los datos para ver el resumen.</div>
+        </div>
+      </section>
+    </main>
+    <script src="js/app.js"></script>
+  </body>
+</html>
